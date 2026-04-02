@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeigel Build Desk - Construction ERP System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .company-info h1 {
+            color: #1e3c72;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .company-info .tagline {
+            color: #666;
+            font-size: 12px;
+            font-style: italic;
+        }
+        
+        .company-info .full-name {
+            color: #2a5298;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 3px;
+        }
+        
+        .currency-badge {
+            background: #ffd89b;
+            color: #1e3c72;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border-left: 4px solid #ffd89b;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .card h3 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .delete-btn {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        
+        .print-btn {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+        
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .alert {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #059669;
+        }
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #dc2626;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .report-container {
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .report-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #1e3c72;
+        }
+        
+        .report-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .report-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .report-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .report-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .report-date {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .report-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 3px solid #ffd89b;
+        }
+        
+        .summary-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        
+        .summary-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-top: 5px;
+        }
+        
+        @media print {
+            .nav-buttons, button:not(.print-btn), .modal, .header button, .dashboard .card {
+                display: none !important;
+            }
+            
+            .container {
+                padding: 0;
+                margin: 0;
+            }
+            
+            .content {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .report-container {
+                padding: 0;
+            }
+            
+            .header {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+            
+            .nav-buttons button {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+            
+            .logo-section {
+                margin-bottom: 10px;
+            }
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #1e3c72;
+            border-bottom: 2px solid #1e3c72;
+            font-weight: bold;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-pending {
+            background: #fed7aa;
+            color: #9b2c1d;
+        }
+        
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            color: white;
+            font-size: 12px;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #1e3c72;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2a5298;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    Z
+                </div>
+                <div class="company-info">
+                    <h1>ZIEGEL BUILD DESK</h1>
+                    <div class="tagline">"Here Is Your Office Desk"</div>
+                    <div class="full-name">Zeigel Build Desk Solutions</div>
+                </div>
+            </div>
+            <div class="currency-badge">🇮🇳 Currency: INR (₹) | Construction ERP</div>
+        </div>
+        
+        <div class="dashboard" id="dashboard"></div>
+        
+        <div class="nav-buttons">
+            <button onclick="showSection('projects')">📋 Projects</button>
+            <button onclick="showSection('subcontractors')">👷 Sub Contractors</button>
+            <button onclick="showSection('vendors')">🏪 Vendors</button>
+            <button onclick="showSection('labours')">👥 Company Labours</button>
+            <button onclick="showSection('attendance')">📅 Attendance</button>
+            <button onclick="showSection('billing')">💰 Billing & Payroll</button>
+            <button onclick="showSection('expenses')">💸 Expenses</button>
+            <button onclick="showSection('reports')">📊 Reports</button>
+        </div>
+        
+        <div class="content" id="content"></div>
+        <div class="footer">
+            © 2024 Zeigel Build Desk Solutions | Here Is Your Office Desk | Construction Management System
+        </div>
+    </div>
+    
+    <script>
+        // Currency formatter for INR
+        const formatINR = (amount) => {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        };
+        
+        // Initialize data structure
+        let erpData = {
+            projects: [],
+            subcontractors: [],
+            vendors: [],
+            labours: [],
+            attendance: [],
+            billing: [],
+            expenses: [],
+            payments: []
+        };
+        
+        // Load data from localStorage
+        function loadData() {
+            const savedData = localStorage.getItem('zeigel_erp_v2');
+            if (savedData) {
+                erpData = JSON.parse(savedData);
+            } else {
+                // Add sample data
+                erpData.projects = [
+                    { id: 1, name: "Skyline Tower", client: "ABC Developers", location: "Downtown", startDate: "2024-01-01", endDate: "2024-12-31", budget: 50000000, status: "In Progress", description: "40-story commercial tower" },
+                    { id: 2, name: "Greenfield Housing", client: "XYZ Homes", location: "Suburb", startDate: "2024-02-01", endDate: "2024-08-31", budget: 25000000, status: "Planning", description: "100 unit residential complex" }
+                ];
+                
+                erpData.subcontractors = [
+                    { id: 1, name: "Sharma Electricals", contact: "Rajesh Sharma", phone: "9876543210", email: "sharma@electrical.com", service: "Electrical", gst: "27AABCS1234F1Z1", address: "Mumbai", status: "Active" },
+                    { id: 2, name: "Patel Plumbing", contact: "Mahesh Patel", phone: "9876543211", email: "patel@plumbing.com", service: "Plumbing", gst: "27AABCS1234F2Z2", address: "Delhi", status: "Active" }
+                ];
+                
+                erpData.vendors = [
+                    { id: 1, name: "JSW Steel", contact: "Amit Kumar", phone: "9876543212", email: "amit@jsw.com", material: "Steel", gst: "27AABCS1234F3Z3", address: "Mumbai", paymentTerms: "30 days" },
+                    { id: 2, name: "Ultratech Cement", contact: "Sunil Mehta", phone: "9876543213", email: "sunil@ultratech.com", material: "Cement", gst: "27AABCS1234F4Z4", address: "Delhi", paymentTerms: "15 days" }
+                ];
+                
+                erpData.labours = [
+                    { id: 1, name: "Ramesh Kumar", role: "Mason", dailyWage: 800, phone: "9876543214", address: "Site Colony", joinDate: "2024-01-01", status: "Active", bankAccount: "1234567890", pfNumber: "PF12345" },
+                    { id: 2, name: "Suresh Singh", role: "Carpenter", dailyWage: 700, phone: "9876543215", address: "Site Colony", joinDate: "2024-01-15", status: "Active", bankAccount: "1234567891", pfNumber: "PF12346" }
+                ];
+                
+                erpData.attendance = [];
+                erpData.billing = [];
+                erpData.expenses = [];
+                erpData.payments = [];
+                
+                saveData();
+            }
+            updateDashboard();
+        }
+        
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('zeigel_erp_v2', JSON.stringify(erpData));
+        }
+        
+        // Update dashboard
+        function updateDashboard() {
+            const activeProjects = erpData.projects.filter(p => p.status !== "Completed").length;
+            const activeSubcontractors = erpData.subcontractors.filter(s => s.status === "Active").length;
+            const activeLabours = erpData.labours.filter(l => l.status === "Active").length;
+            const totalBudget = erpData.projects.reduce((sum, p) => sum + p.budget, 0);
+            const today = new Date().toISOString().split('T')[0];
+            const todayAttendance = erpData.attendance.filter(a => a.date === today && a.status === 'Present').length;
+            
+            const dashboardHtml = `
+                <div class="card" onclick="showSection('projects')">
+                    <h3>Active Projects</h3>
+                    <div class="number">${activeProjects}</div>
+                </div>
+                <div class="card" onclick="showSection('subcontractors')">
+                    <h3>Active Sub Contractors</h3>
+                    <div class="number">${activeSubcontractors}</div>
+                </div>
+                <div class="card" onclick="showSection('labours')">
+                    <h3>Active Labours</h3>
+                    <div class="number">${activeLabours}</div>
+                </div>
+                <div class="card" onclick="showSection('attendance')">
+                    <h3>Present Today</h3>
+                    <div class="number">${todayAttendance}</div>
+                </div>
+                <div class="card" onclick="showSection('billing')">
+                    <h3>Total Projects Value</h3>
+                    <div class="number">${formatINR(totalBudget)}</div>
+                </div>
+            `;
+            document.getElementById('dashboard').innerHTML = dashboardHtml;
+        }
+        
+        // Show different sections
+        function showSection(section) {
+            const content = document.getElementById('content');
+            
+            switch(section) {
+                case 'projects':
+                    content.innerHTML = getProjectsHTML();
+                    break;
+                case 'subcontractors':
+                    content.innerHTML = getSubcontractorsHTML();
+                    break;
+                case 'vendors':
+                    content.innerHTML = getVendorsHTML();
+                    break;
+                case 'labours':
+                    content.innerHTML = getLaboursHTML();
+                    break;
+                case 'attendance':
+                    content.innerHTML = getAttendanceHTML();
+                    break;
+                case 'billing':
+                    content.innerHTML = getBillingHTML();
+                    break;
+                case 'expenses':
+                    content.innerHTML = getExpensesHTML();
+                    break;
+                case 'reports':
+                    content.innerHTML = getReportsHTML();
+                    break;
+                default:
+                    content.innerHTML = '<h2>Select a section from above</h2>';
+            }
+        }
+        
+        // Projects Section
+        function getProjectsHTML() {
+            return `
+                <h2>📋 Project Management</h2>
+                <button onclick="showAddProjectForm()">+ Add New Project</button>
+                <button class="print-btn" onclick="printReport('projects')">🖨️ Print Projects</button>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Project Name</th><th>Client</th><th>Location</th><th>Budget</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        ${erpData.projects.map(project => `
+                            <tr>
+                                <td>${project.id}</td>
+                                <td>${project.name}</td>
+                                <td>${project.client}</td>
+                                <td>${project.location}</td>
+                                <td>${formatINR(project.budget)}</td>
+                                <td>
+                                    <select onchange="updateProjectStatus(${project.id}, this.value)">
+                                        <option ${project.status === 'Planning' ? 'selected' : ''}>Planning</option>
+                                        <option ${project.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                        <option ${project.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                                        <option ${project.status === 'On Hold' ? 'selected' : ''}>On Hold</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button onclick="editProject(${project.id})">✏️</button>
+                                    <button class="delete-btn" onclick="deleteProject(${project.id})">🗑️</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        function showAddProjectForm() {
+            const formHtml = `
+                <div class="modal" id="projectModal" style="display:flex">
+                    <div class="modal-content">
+                        <h3>Add New Project</h3>
+                        <div class="form-group">
+                            <label>Project Name:</label>
+                            <input type="text" id="projectName" placeholder="Enter project name">
+                        </div>
+                        <div class="form-group">
+                            <label>Client Name:</label>
+                            <input type="text" id="clientName" placeholder="Enter client name">
+                        </div>
+                        <div class="form-group">
+                            <label>Location:</label>
+                            <input type="text" id="location" placeholder="Enter location">
+                        </div>
+                        <div class="form-group">
+                            <label>Budget (₹):</label>
+                            <input type="number" id="budget" placeholder="Enter budget in INR">
+                        </div>
+                        <div class="form-group">
+                            <label>Start Date:</label>
+                            <input type="date" id="startDate">
+                        </div>
+                        <div class="form-group">
+                            <label>End Date:</label>
+                            <input type="date" id="endDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Description:</label>
+                            <textarea id="description" rows="3" placeholder="Project description"></textarea>
+                        </div>
+                        <button onclick="addProject()">Save</button>
+                        <button onclick="closeModal()">Cancel</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', formHtml);
+        }
+        
+        function addProject() {
+            const newProject = {
+                id: Date.now(),
+                name: document.getElementById('projectName').value,
+                client: document.getElementById('clientName').value,
+                location: document.getElementById('location').value,
+                budget: parseFloat(document.getElementById('budget').value),
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                description: document.getElementById('description').value,
+                status: "Planning"
+            };
+            
+            if (newProject.name && newProject.client) {
+                erpData.projects.push(newProject);
+                saveData();
+                updateDashboard();
+                showSection('projects');
+                closeModal();
+                showAlert('Project added successfully!', 'success');
+            } else {
+                showAlert('Please fill all required fields!', 'error');
+            }
+        }
+        
+        function updateProjectStatus(id, status) {
+            const project = erpData.projects.find(p => p.id === id);
+            if (project) {
+                project.status = status;
+                saveData();
+                updateDashboard();
+                showAlert('Project status updated!', 'success');
+            }
+        }
+        
+        function deleteProject(id) {
+            if (confirm('Are you sure you want to delete this project?')) {
+                erpData.projects = erpData.projects.filter(p => p.id !== id);
+                saveData();
+                updateDashboard();
+                showSection('projects');
+                showAlert('Project deleted!', 'success');
+            }
+        }
+        
+        // Subcontractors Section
+        function getSubcontractorsHTML() {
+            return `
+                <h2>👷 Sub Contractor Management</h2>
+                <button onclick="showAddSubcontractorForm()">+ Add Sub Contractor</button>
+                <button class="print-btn" onclick="printReport('subcontractors')">🖨️ Print List</button>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Contact Person</th><th>Service</th><th>Phone</th><th>GST</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        ${erpData.subcontractors.map(sc => `
+                            <tr>
+                                <td>${sc.id}</td>
+                                <td>${sc.name}</td>
+                                <td>${sc.contact}</td>
+                                <td>${sc.service}</td>
+                                <td>${sc.phone}</td>
+                                <td>${sc.gst}</td>
+                                <td>
+                                    <select onchange="updateSubcontractorStatus(${sc.id}, this.value)">
+                                        <option ${sc.status === 'Active' ? 'selected' : ''}>Active</option>
+                                        <option ${sc.status === 'Inactive' ? 'selected' : ''}>Inactive</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button onclick="generateSubcontractorBill(${sc.id})">💰 Bill</button>
+                                    <button class="delete-btn" onclick="deleteSubcontractor(${sc.id})">🗑️</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        function showAddSubcontractorForm() {
+            const formHtml = `
+                <div class="modal" id="subcontractorModal" style="display:flex">
+                    <div class="modal-content">
+                        <h3>Add Sub Contractor</h3>
+                        <div class="form-group">
+                            <label>Company Name:</label>
+                            <input type="text" id="scName" placeholder="Enter company name">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Person:</label>
+                            <input type="text" id="scContact" placeholder="Enter contact person">
+                        </div>
+                        <div class="form-group">
+                            <label>Service Type:</label>
+                            <input type="text" id="scService" placeholder="Electrical, Plumbing, etc">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone:</label>
+                            <input type="text" id="scPhone" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" id="scEmail" placeholder="Enter email">
+                        </div>
+                        <div class="form-group">
+                            <label>GST Number:</label>
+                            <input type="text" id="scGST" placeholder="Enter GST number">
+                        </div>
+                        <div class="form-group">
+                            <label>Address:</label>
+                            <textarea id="scAddress" rows="2" placeholder="Enter address"></textarea>
+                        </div>
+                        <button onclick="addSubcontractor()">Save</button>
+                        <button onclick="closeModal()">Cancel</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', formHtml);
+        }
+        
+        function addSubcontractor() {
+            const newSubcontractor = {
+                id: Date.now(),
+                name: document.getElementById('scName').value,
+                contact: document.getElementById('scContact').value,
+                service: document.getElementById('scService').value,
+                phone: document.getElementById('scPhone').value,
+                email: document.getElementById('scEmail').value,
+                gst: document.getElementById('scGST').value,
+                address: document.getElementById('scAddress').value,
+                status: "Active"
+            };
+            
+            if (newSubcontractor.name && newSubcontractor.contact) {
+                erpData.subcontractors.push(newSubcontractor);
+                saveData();
+                updateDashboard();
+                showSection('subcontractors');
+                closeModal();
+                showAlert('Sub contractor added successfully!', 'success');
+            } else {
+                showAlert('Please fill all required fields!', 'error');
+            }
+        }
+        
+        function updateSubcontractorStatus(id, status) {
+            const sc = erpData.subcontractors.find(s => s.id === id);
+            if (sc) {
+                sc.status = status;
+                saveData();
+                showAlert('Status updated!', 'success');
+            }
+        }
+        
+        function deleteSubcontractor(id) {
+            if (confirm('Are you sure you want to delete this sub contractor?')) {
+                erpData.subcontractors = erpData.subcontractors.filter(s => s.id !== id);
+                saveData();
+                showSection('subcontractors');
+                showAlert('Sub contractor deleted!', 'success');
+            }
+        }
+        
+        // Vendors Section
+        function getVendorsHTML() {
+            return `
+                <h2>🏪 Vendor Management</h2>
+                <button onclick="showAddVendorForm()">+ Add Vendor</button>
+                <button class="print-btn" onclick="printReport('vendors')">🖨️ Print List</button>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Vendor Name</th><th>Contact</th><th>Material</th><th>Phone</th><th>Payment Terms</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        ${erpData.vendors.map(vendor => `
+                            <tr>
+                                <td>${vendor.id}</td>
+                                <td>${vendor.name}</td>
+                                <td>${vendor.contact}</td>
+                                <td>${vendor.material}</td>
+                                <td>${vendor.phone}</td>
+                                <td>${vendor.paymentTerms}</td>
+                                <td>
+                                    <button onclick="recordVendorPayment(${vendor.id})">💰 Payment</button>
+                                    <button class="delete-btn" onclick="deleteVendor(${vendor.id})">🗑️</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        function showAddVendorForm() {
+            const formHtml = `
+                <div class="modal" id="vendorModal" style="display:flex">
+                    <div class="modal-content">
+                        <h3>Add Vendor</h3>
+                        <div class="form-group">
+                            <label>Vendor Name:</label>
+                            <input type="text" id="vendorName" placeholder="Enter vendor name">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Person:</label>
+                            <input type="text" id="vendorContact" placeholder="Enter contact person">
+                        </div>
+                        <div class="form-group">
+                            <label>Material/Service:</label>
+                            <input type="text" id="vendorMaterial" placeholder="Enter material or service">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone:</label>
+                            <input type="text" id="vendorPhone" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" id="vendorEmail" placeholder="Enter email">
+                        </div>
+                        <div class="form-group">
+                            <label>GST Number:</label>
+                            <input type="text" id="vendorGST" placeholder="Enter GST number">
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Terms:</label>
+                            <select id="vendorTerms">
+                                <option>Immediate</option>
+                                <option>7 days</option>
+                                <option>15 days</option>
+                                <option>30 days</option>
+                                <option>45 days</option>
+                            </select>
+                        </div>
+                        <button onclick="addVendor()">Save</button>
+                        <button onclick="closeModal()">Cancel</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', formHtml);
+        }
+        
+        function addVendor() {
+            const newVendor = {
+                id: Date.now(),
+                name: document.getElementById('vendorName').value,
+                contact: document.getElementById('vendorContact').value,
+                material: document.getElementById('vendorMaterial').value,
+                phone: document.getElementById('vendorPhone').value,
+                email: document.getElementById('vendorEmail').value,
+                gst: document.getElementById('vendorGST').value,
+                paymentTerms: document.getElementById('vendorTerms').value
+            };
+            
+            if (newVendor.name && newVendor.contact) {
+                erpData.vendors.push(newVendor);
+                saveData();
+                showSection('vendors');
+                closeModal();
+                showAlert('Vendor added successfully!', 'success');
+            } else {
+                showAlert('Please fill all required fields!', 'error');
+            }
+        }
+        
+        function deleteVendor(id) {
+            if (confirm('Are you sure you want to delete this vendor?')) {
+                erpData.vendors = erpData.vendors.filter(v => v.id !== id);
+                saveData();
+                showSection('vendors');
+                showAlert('Vendor deleted!', 'success');
+            }
+        }
+        
+        // Labours Section
+        function getLaboursHTML() {
+            return `
+                <h2>👥 Company Labour Management</h2>
+                <button onclick="showAddLabourForm()">+ Add Labour</button>
+                <button class="print-btn" onclick="printReport('labours')">🖨️ Print List</button>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Role</th><th>Daily Wage</th><th>Phone</th><th>Join Date</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        ${erpData.labours.map(labour => `
+                            <tr>
+                                <td>${labour.id}</td>
+                                <td>${labour.name}</td>
+                                <td>${labour.role}</td>
+                                <td>${formatINR(labour.dailyWage)}</td>
+                                <td>${labour.phone}</td>
+                                <td>${labour.joinDate}</td>
+                                <td>
+                                    <span class="status-badge ${labour.status === 'Active' ? 'status-active' : 'status-pending'}">
+                                        ${labour.status}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button onclick="markAttendance(${labour.id})">📅 Attendance</button>
+                                    <button onclick="calculateLabourSalary(${labour.id})">💰 Salary</button>
+                                    <button class="delete-btn" onclick="deleteLabour(${labour.id})">🗑️</button>
+                                
+
+                                
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        function showAddLabourForm() {
+            const formHtml = `
+                <div class="modal" id="labourModal" style="display:flex">
+                    <div class="modal-content">
+                        <h3>Add Company Labour</h3>
+                        <div class="form-group">
+                            <label>Name:</label>
+                            <input type="text" id="labourName" placeholder="Enter labour name">
+                        </div>
+                        <div class="form-group">
+                            <label>Role:</label>
+                            <select id="labourRole">
+                                <option>Mason</option>
+                                <option>Carpenter</option>
+                                <option>Electrician</option>
+                                <option>Plumber</option>
+                                <option>Painter</option>
+                                <option>Helper</option>
+                                <option>Supervisor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Daily Wage (₹):</label>
+                            <input type="number" id="labourWage" placeholder="Enter daily wage">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone:</label>
+                            <input type="text" id="labourPhone" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Address:</label>
+                            <textarea id="labourAddress" rows="2" placeholder="Enter address"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Bank Account Number:</label>
+                            <input type="text" id="labourBank" placeholder="Enter bank account number">
+                        </div>
+                        <div class="form-group">
+                            <label>PF Number:</label>
+                            <input type="text" id="labourPF" placeholder="Enter PF number">
+                        </div>
+                        <button onclick="addLabour()">Save</button>
+                        <button onclick="closeModal()">Cancel</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', formHtml);
+        }
+        
+        function addLabour() {
+            const newLabour = {
+                id: Date.now(),
+                name: document.getElementById('labourName').value,
+                role: document.getElementById('labourRole').value,
+                dailyWage: parseFloat(document.getElementById('labourWage').value),
+                phone: document.getElementById('labourPhone').value,
+                address: document.getElementById('labourAddress').value,
+                bankAccount: document.getElementById('labourBank').value,
+                pfNumber: document.getElementById('labourPF').value,
+                joinDate: new Date().toISOString().split('T')[0],
+                status: "Active"
+            };
+            
+            if (newLabour.name && newLabour.dailyWage) {
+                erpData.labours.push(newLabour);
+                saveData();
+                updateDashboard();
+                showSection('labours');
+                closeModal();
+                showAlert('Labour added successfully!', 'success');
+            } else {
+                showAlert('Please fill all required fields!', 'error');
+            }
+        }
+        
+        function deleteLabour(id) {
+            if (confirm('Are you sure you want to delete this labour?')) {
+                erpData.labours = erpData.labours.filter(l => l.id !== id);
+                saveData();
+                showSection('labours');
+                showAlert('Labour deleted!', 'success');
+            }
+        }
+        
+        // Attendance Section
+        function getAttendanceHTML() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayAttendance = erpData.attendance.filter(a => a.date === today);
+            
+            return `
+                <h2>📅 Daily Attendance - Zeigel Build Desk</h2>
+                <div class="form-group">
+                    <label>Select Date:</label>
+                    <input type="date" id="attendanceDate" value="${today}" onchange="loadAttendance()">
+                </div>
+                <button onclick="saveAttendance()">💾 Save Attendance</button>
+                <button class="print-btn" onclick="printAttendance()">🖨️ Print Attendance</button>
+                
+                <h3 style="margin-top: 20px;">Mark Attendance</h3>
+                <div id="attendanceList"></div>
+            `;
+        }
+        
+        function loadAttendance() {
+            const date = document.getElementById('attendanceDate').value;
+            const activeLabours = erpData.labours.filter(l => l.status === 'Active');
+            const todayAttendance = erpData.attendance.filter(a => a.date === date);
+            
+            let html = '<table><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Hours Worked</th><th>Overtime</th></tr></thead><tbody>';
+            
+            activeLabours.forEach(labour => {
+                const attendance = todayAttendance.find(a => a.labourId === labour.id);
+                html += `
+                    <tr>
+                        <td>${labour.name}</td>
+                        <td>${labour.role}</td>
+                        <td>
+                            <select id="status_${labour.id}">
+                                <option ${attendance && attendance.status === 'Present' ? 'selected' : ''}>Present</option>
+                                <option ${attendance && attendance.status === 'Absent' ? 'selected' : ''}>Absent</option>
+                                <option ${attendance && attendance.status === 'Half Day' ? 'selected' : ''}>Half Day</option>
+                                <option ${attendance && attendance.status === 'Leave' ? 'selected' : ''}>Leave</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="number" id="hours_${labour.id}" value="${attendance ? attendance.hours : 8}" style="width:80px">
+                        </td>
+                        <td>
+                            <input type="number" id="overtime_${labour.id}" value="${attendance ? attendance.overtime : 0}" style="width:80px">
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            document.getElementById('attendanceList').innerHTML = html;
+        }
+        
+        function saveAttendance() {
+            const date = document.getElementById('attendanceDate').value;
+            const activeLabours = erpData.labours.filter(l => l.status === 'Active');
+            
+            // Remove existing attendance for this date
+            erpData.attendance = erpData.attendance.filter(a => a.date !== date);
+            
+            // Add new attendance
+            activeLabours.forEach(labour => {
+                const status = document.getElementById(`status_${labour.id}`).value;
+                const hours = parseFloat(document.getElementById(`hours_${labour.id}`).value);
+                const overtime = parseFloat(document.getElementById(`overtime_${labour.id}`).value);
+                
+                erpData.attendance.push({
+                    id: Date.now() + labour.id,
+                    labourId: labour.id,
+                    date: date,
+                    status: status,
+                    hours: hours,
+                    overtime: overtime
+                });
+            });
+            
+            saveData();
+            showAlert('Attendance saved successfully!', 'success');
+        }
+        
+        // Billing & Payroll Section
+        function getBillingHTML() {
+            return `
+                <h2>💰 Billing & Payroll Management - Zeigel Build Desk</h2>
+                <div class="tabs">
+                    <button class="tab active" onclick="showBillingTab('labour')">Labour Payroll</button>
+                    <button class="tab" onclick="showBillingTab('subcontractor')">Sub Contractor Bills</button>
+                    <button class="tab" onclick="showBillingTab('vendor')">Vendor Payments</button>
+                </div>
+                <div id="billingContent"></div>
+            `;
+        }
+        
+        function showBillingTab(tab) {
+            if (tab === 'labour') {
+                document.getElementById('billingContent').innerHTML = getLabourPayrollHTML();
+            } else if (tab === 'subcontractor') {
+                document.getElementById('billingContent').innerHTML = getSubcontractorBillingHTML();
+            } else if (tab === 'vendor') {
+                document.getElementById('billingContent').innerHTML = getVendorPaymentHTML();
+            }
+        }
+        
+        function getLabourPayrollHTML() {
+            const month = new Date().getMonth() + 1;
+            const year = new Date().getFullYear();
+            const monthName = new Date(year, month - 1, 1).toLocaleString('default', { month: 'long' });
+            
+            return `
+                <h3>Labour Payroll - ${monthName} ${year}</h3>
+                <div class="form-group">
+                    <label>Select Month:</label>
+                    <input type="month" id="payrollMonth" value="${year}-${String(month).padStart(2, '0')}" onchange="calculatePayroll()">
+                </div>
+                <button onclick="calculatePayroll()">Calculate Payroll</button>
+                <button class="print-btn" onclick="printPayroll()">🖨️ Print Payroll</button>
+                <div id="payrollResult"></div>
+            `;
+        }
+        
+        function calculatePayroll() {
+            const monthYear = document.getElementById('payrollMonth').value;
+            const [year, month] = monthYear.split('-');
+            const monthNum = parseInt(month);
+            
+            const attendanceInMonth = erpData.attendance.filter(a => {
+                const attDate = new Date(a.date);
+                return attDate.getMonth() + 1 === monthNum && attDate.getFullYear() === parseInt(year);
+            });
+            
+            let html = '<table><thead><tr><th>Name</th><th>Role</th><th>Present Days</th><th>Half Days</th><th>Overtime Hours</th><th>Basic Salary</th><th>Overtime Pay</th><th>Total Salary</th></tr></thead><tbody>';
+            
+            let grandTotal = 0;
+            erpData.labours.filter(l => l.status === 'Active').forEach(labour => {
+                const labourAttendance = attendanceInMonth.filter(a => a.labourId === labour.id);
+                const presentDays = labourAttendance.filter(a => a.status === 'Present').length;
+                const halfDays = labourAttendance.filter(a => a.status === 'Half Day').length;
+                const totalOvertime = labourAttendance.reduce((sum, a) => sum + (a.overtime || 0), 0);
+                
+                const basicSalary = (presentDays + (halfDays * 0.5)) * labour.dailyWage;
+                const overtimePay = totalOvertime * (labour.dailyWage / 8) * 1.5;
+                const totalSalary = basicSalary + overtimePay;
+                grandTotal += totalSalary;
+                
+                html += `
+                    <tr>
+                        <td>${labour.name}</td>
+                        <td>${labour.role}</td>
+                        <td>${presentDays}</td>
+                        <td>${halfDays}</td>
+                        <td>${totalOvertime}</td>
+                        <td>${formatINR(basicSalary)}</td>
+                        <td>${formatINR(overtimePay)}</td>
+                        <td><strong>${formatINR(totalSalary)}</strong></td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                        <tfoot>
+                            <tr style="background:#f7fafc;">
+                                <td colspan="7" style="text-align:right;"><strong>GRAND TOTAL:</strong></td>
+                                <td><strong>${formatINR(grandTotal)}</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+            `;
+            document.getElementById('payrollResult').innerHTML = html;
+        }
+        
+        function getSubcontractorBillingHTML() {
+            return `
+                <h3>Sub Contractor Billing</h3>
+                <div class="form-group">
+                    <label>Select Sub Contractor:</label>
+                    <select id="billSubcontractor">
+                        <option value="">Select Sub Contractor</option>
+                        ${erpData.subcontractors.filter(s => s.status === 'Active').map(sc => `<option value="${sc.id}">${sc.name}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Bill Amount (₹):</label>
+                    <input type="number" id="billAmount" placeholder="Enter bill amount">
+                </div>
+                <div class="form-group">
+                    <label>Work Description:</label>
+                    <textarea id="billDescription" rows="3" placeholder="Describe work done"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Project:</label>
+                    <select id="billProject">
+                        <option value="">Select Project</option>
+                        ${erpData.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+                    </select>
+                </div>
+                <button onclick="generateSubcontractorBill()">Generate Bill</button>
+                <button class="print-btn" onclick="printSubcontractorBill()">🖨️ Print Bill</button>
+                <div id="subcontractorBills"></div>
+            `;
+        }
+        
+        function generateSubcontractorBill() {
+            const subcontractorId = document.getElementById('billSubcontractor').value;
+            const amount = parseFloat(document.getElementById('billAmount').value);
+            const description = document.getElementById('billDescription').value;
+            const projectId = document.getElementById('billProject').value;
+            
+            if (subcontractorId && amount) {
+                const bill = {
+                    id: Date.now(),
+                    type: 'subcontractor',
+                    subcontractorId: parseInt(subcontractorId),
+                    amount: amount,
+                    description: description,
+                    projectId: projectId ? parseInt(projectId) : null,
+                    date: new Date().toISOString().split('T')[0],
+                    status: 'Pending'
+                };
+                
+                erpData.billing.push(bill);
+                saveData();
+                showAlert('Bill generated successfully!', 'success');
+                showBillingTab('subcontractor');
+            } else {
+                showAlert('Please fill all required fields!', 'error');
+            }
+        }
+        
+        function getVendorPaymentHTML() {
+            return `
+                <h3>Vendor Payments</h3>
+                <div class="form-group">
+                    <label>Select Vendor:</label>
+                    <select id="paymentVendor">
+                        <option value="">Select Vendor</option>
+                        ${erpData.vendors.map(v => `<option value="${v.id}">${v.name}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Payment Amount (₹):</label>
+                    <input type="number" id="paymentAmount" placeholder="Enter payment amount">
+                </div>
+                <div class="form-group">
+                    <label>Payment For:</label>
+                    <input type="text" id="paymentFor" placeholder="Material/Service description">
+                </div>
+                <div class="form-group">
+                    <label>Payment Mode:</label>
+                    <select id="paymentMode">
+                        <option>Cash</option>
+                        <option>Cheque</option>
+                        <option>Bank Transfer</option>
+                        <option>UPI</option>
+                    </select>
+                </div>
+                <button onclick="recordPayment()">Record Payment</button>
+                <div id="paymentHistory"></div>
+            `;
+        }
+        
+        function recordPayment() {
+            const vendorId = document.getElementById('paymentVendor').value;
+            const amount = parseFloat(document.getElementById('paymentAmount').value);
+            const description = document.getElementById('paymentFor').value;
+            const mode = document.getElementById('paymentMode').value;
+            
+            if (vendorId && amount) {
+                const payment = {
+                    id: Date.now(),
+                    vendorId: parseInt(vendorId),
+                    amount: amount,
+                    description: description,
+                    mode: mode,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                
+                erpData.payments.push(payment);
+                saveData();
+                showAlert('Payment recorded successfully!', 'success');
+                document.getElementById('paymentAmount').value = '';
+                document.getElementById('paymentFor').value = '';
+                showPaymentHistory();
+            } else {
+                showAlert('Please fill all required fields!', 'error');
+            }
+        }
+        
+        function showPaymentHistory() {
+            let html = '<h4 style="margin-top:20px">Payment History</h4><table><thead><tr><th>Date</th><th>Vendor</th><th>Amount</th><th>Description</th><th>Mode</th></tr></thead><tbody>';
+            
+            erpData.payments.forEach(payment => {
+                const vendor = erpData.vendors.find(v => v.id === payment.vendorId);
+                html += `
+                    <tr>
+                        <td>${payment.date}</td>
+                        <td>${vendor ? vendor.name : 'N/A'}</td>
+                        <td>${formatINR(payment.amount)}</td>
+                        <td>${payment.description}</td>
+                        <td>${payment.mode}</td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            document.getElementById('paymentHistory').innerHTML = html;
+        }
+        
+        // Expenses Section
+        function getExpensesHTML() {
+            return `
+                <h2>💸 Expense Management</h2>
+                <button onclick="showAddExpenseForm()">+ Add Expense</button>
+                <button class="print-btn" onclick="printReport('expenses')">🖨️ Print Expenses</button>
+                <table>
+                    <thead>
+                        <tr><th>Date</th><th>Project</th><th>Type</th><th>Amount</th><th>Description</th><th>Paid To</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        ${erpData.expenses.map(exp => {
+                            const project = erpData.projects.find(p => p.id === exp.projectId);
+                            return `
+                                <tr>
+                                    <td>${exp.date}</td>
+                                    <td>${project ? project.name : 'N/A'}</td>
+                                    <td>${exp.type}</td>
+                                    <td>${formatINR(exp.amount)}</td>
+                                    <td>${exp.description}</td>
+                                    <td>${exp.paidTo}</td>
+                                    <td><button class="delete-btn" onclick="deleteExpense(${exp.id})">🗑️</button></td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        function showAddExpenseForm() {
+            const projectsOptions = erpData.projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            
+            const formHtml = `
+                <div class="modal" id="expenseModal" style="display:flex">
+                    <div class="modal-content">
+                        <h3>Add New Expense</h3>
+                        <div class="form-group">
+                            <label>Project:</label>
+                            <select id="expenseProject">${projectsOptions}</select>
+                        </div>
+                        <div class="form-group">
+                            <label>Expense Type:</label>
+                            <select id="expenseType">
+                                <option>Labor</option><option>Material</option><option>Equipment</option>
+                                <option>Transport</option><option>Fuel</option><option>Rent</option>
+                                <option>Utilities</option><option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (₹):</label>
+                            <input type="number" id="expenseAmount" placeholder="Enter amount">
+                        </div>
+                        <div class="form-group">
+                            <label>Description:</label>
+                            <textarea id="expenseDescription" rows="3" placeholder="Enter description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Paid To:</label>
+                            <input type="text" id="expensePaidTo" placeholder="Enter recipient name">
+                        </div>
+                        <button onclick="addExpense()">Save</button>
+                        <button onclick="closeModal()">Cancel</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', formHtml);
+        }
+        
+        function addExpense() {
+            const newExpense = {
+                id: Date.now(),
+                projectId: parseInt(document.getElementById('expenseProject').value),
+                type: document.getElementById('expenseType').value,
+                amount: parseFloat(document.getElementById('expenseAmount').value),
+                description: document.getElementById('expenseDescription').value,
+                paidTo: document.getElementById('expensePaidTo').value,
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            if (newExpense.amount > 0) {
+                erpData.expenses.push(newExpense);
+                saveData();
+                showSection('expenses');
+                closeModal();
+                showAlert('Expense added successfully!', 'success');
+            } else {
+                showAlert('Please enter a valid amount!', 'error');
+            }
+        }
+        
+        function deleteExpense(id) {
+            if (confirm('Are you sure you want to delete this expense?')) {
+                erpData.expenses = erpData.expenses.filter(e => e.id !== id);
+                saveData();
+                showSection('expenses');
+                showAlert('Expense deleted!', 'success');
+            }
+        }
+        
+        // Reports Section
+        function getReportsHTML() {
+            const totalProjects = erpData.projects.length;
+            const totalSubcontractors = erpData.subcontractors.length;
+            const totalLabours = erpData.labours.length;
+            const totalExpenses = erpData.expenses.reduce((sum, e) => sum + e.amount, 0);
+            const totalBudget = erpData.projects.reduce((sum, p) => sum + p.budget, 0);
+            const totalPayments = erpData.payments.reduce((sum, p) => sum + p.amount, 0);
+            
+            // Calculate monthly salary
+            const currentMonth = new Date().getMonth() + 1;
+            const currentYear = new Date().getFullYear();
+            const attendanceInMonth = erpData.attendance.filter(a => {
+                const attDate = new Date(a.date);
+                return attDate.getMonth() + 1 === currentMonth && attDate.getFullYear() === currentYear;
+            });
+            
+            let totalMonthlySalary = 0;
+            erpData.labours.forEach(labour => {
+                const labourAttendance = attendanceInMonth.filter(a => a.labourId === labour.id);
+                const presentDays = labourAttendance.filter(a => a.status === 'Present').length;
+                const halfDays = labourAttendance.filter(a => a.status === 'Half Day').length;
+                totalMonthlySalary += (presentDays + (halfDays * 0.5)) * labour.dailyWage;
+            });
+            
+            return `
+                <h2>📊 Reports & Analytics - Zeigel Build Desk</h2>
+                <button class="print-btn" onclick="printFullReport()">🖨️ Print Full Report</button>
+                
+                <div class="report-summary">
+                    <div class="summary-item">
+                        <div class="summary-label">Total Projects</div>
+                        <div class="summary-value">${totalProjects}</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Sub Contractors</div>
+                        <div class="summary-value">${totalSubcontractors}</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Company Labours</div>
+                        <div class="summary-value">${totalLabours}</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Total Budget</div>
+                        <div class="summary-value">${formatINR(totalBudget)}</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Total Expenses</div>
+                        <div class="summary-value">${formatINR(totalExpenses)}</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Vendor Payments</div>
+                        <div class="summary-value">${formatINR(totalPayments)}</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Monthly Salary</div>
+                        <div class="summary-value">${formatINR(totalMonthlySalary)}</div>
+                    </div>
+                </div>
+                
+                <h3>Project Financial Summary</h3>
+                <table>
+                    <thead>
+                        <tr><th>Project</th><th>Budget</th><th>Expenses</th><th>Remaining</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        ${erpData.projects.map(project => {
+                            const projectExpenses = erpData.expenses.filter(e => e.projectId === project.id).reduce((sum, e) => sum + e.amount, 0);
+                            const remaining = project.budget - projectExpenses;
+                            const percentage = (projectExpenses / project.budget * 100).toFixed(1);
+                            return `
+                                <tr>
+                                    <td>${project.name}</td>
+                                    <td>${formatINR(project.budget)}</td>
+                                    <td>${formatINR(projectExpenses)}</td>
+                                    <td style="color: ${remaining < 0 ? 'red' : 'green'}">${formatINR(remaining)}</td>
+                                    <td>${percentage}% used</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+                
+                <h3>Expense Breakdown by Type</h3>
+                <table>
+                    <thead>
+                        <tr><th>Expense Type</th><th>Total Amount</th></tr>
+                    </thead>
+                    <tbody>
+                        ${['Labor', 'Material', 'Equipment', 'Transport', 'Fuel', 'Rent', 'Utilities', 'Other'].map(type => {
+                            const total = erpData.expenses.filter(e => e.type === type).reduce((sum, e) => sum + e.amount, 0);
+                            return `<tr><td>${type}</td><td>${formatINR(total)}</td></tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+                
+                <h3>Recent Payments</h3>
+                <table>
+                    <thead>
+                        <tr><th>Date</th><th>Vendor</th><th>Amount</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        ${erpData.payments.slice(-10).map(payment => {
+                            const vendor = erpData.vendors.find(v => v.id === payment.vendorId);
+                            return `
+                                <tr>
+                                    <td>${payment.date}</td>
+                                    <td>${vendor ? vendor.name : 'N/A'}</td>
+                                    <td>${formatINR(payment.amount)}</td>
+                                    <td>${payment.description}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        // Print Functions
+        function printReport(type) {
+            const printWindow = window.open('', '_blank');
+            let content = '';
+            
+            if (type === 'projects') {
+                content = getProjectsPrintHTML();
+            } else if (type === 'subcontractors') {
+                content = getSubcontractorsPrintHTML();
+            } else if (type === 'vendors') {
+                content = getVendorsPrintHTML();
+            } else if (type === 'labours') {
+                content = getLaboursPrintHTML();
+            } else if (type === 'expenses') {
+                content = getExpensesPrintHTML();
+            }
+            
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function printAttendance() {
+            const date = document.getElementById('attendanceDate').value;
+            const printWindow = window.open('', '_blank');
+            const attendanceData = erpData.attendance.filter(a => a.date === date);
+            
+            let html = `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">Daily Attendance Report</div>
+                        <div class="report-date">Date: ${date}</div>
+                    </div>
+                    <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse;">
+                        <thead>
+                            <tr style="background:#1e3c72; color:white;">
+                                <th>Name</th><th>Role</th><th>Status</th><th>Hours</th><th>Overtime</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            erpData.labours.forEach(labour => {
+                const att = attendanceData.find(a => a.labourId === labour.id);
+                html += `
+                    <tr>
+                        <td>${labour.name}</td>
+                        <td>${labour.role}</td>
+                        <td>${att ? att.status : 'Not Marked'}</td>
+                        <td>${att ? att.hours : '-'}</td>
+                        <td>${att ? att.overtime : '-'}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `</tbody></table><div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">© Zeigel Build Desk Solutions | Here Is Your Office Desk</div></div>`;
+            printWindow.document.write(html);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function printPayroll() {
+            const monthYear = document.getElementById('payrollMonth').value;
+            const [year, month] = monthYear.split('-');
+            const monthName = new Date(parseInt(year), parseInt(month) - 1, 1).toLocaleString('default', { month: 'long' });
+            
+            const attendanceInMonth = erpData.attendance.filter(a => {
+                const attDate = new Date(a.date);
+                return attDate.getMonth() + 1 === parseInt(month) && attDate.getFullYear() === parseInt(year);
+            });
+            
+            let html = `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">Monthly Payroll Report</div>
+                        <div class="report-date">${monthName} ${year}</div>
+                    </div>
+                    <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse;">
+                        <thead>
+                            <tr style="background:#1e3c72; color:white;">
+                                <th>Name</th><th>Role</th><th>Present Days</th><th>Half Days</th>
+                                <th>Overtime Hours</th><th>Basic Salary</th><th>Overtime Pay</th><th>Total Salary</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            let grandTotal = 0;
+            erpData.labours.filter(l => l.status === 'Active').forEach(labour => {
+                const labourAttendance = attendanceInMonth.filter(a => a.labourId === labour.id);
+                const presentDays = labourAttendance.filter(a => a.status === 'Present').length;
+                const halfDays = labourAttendance.filter(a => a.status === 'Half Day').length;
+                const totalOvertime = labourAttendance.reduce((sum, a) => sum + (a.overtime || 0), 0);
+                
+                const basicSalary = (presentDays + (halfDays * 0.5)) * labour.dailyWage;
+                const overtimePay = totalOvertime * (labour.dailyWage / 8) * 1.5;
+                const totalSalary = basicSalary + overtimePay;
+                grandTotal += totalSalary;
+                
+                html += `
+                    <tr>
+                        <td>${labour.name}</td>
+                        <td>${labour.role}</td>
+                        <td>${presentDays}</td>
+                        <td>${halfDays}</td>
+                        <td>${totalOvertime}</td>
+                        <td>${formatINR(basicSalary)}</td>
+                        <td>${formatINR(overtimePay)}</td>
+                        <td><strong>${formatINR(totalSalary)}</strong></td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                        </tbody>
+                        <tfoot>
+                            <tr style="background:#f7fafc;">
+                                <td colspan="7" style="text-align:right;"><strong>GRAND TOTAL:</strong></td>
+                                <td><strong>${formatINR(grandTotal)}</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">© Zeigel Build Desk Solutions | Here Is Your Office Desk</div>
+                </div>
+            `;
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(html);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function printFullReport() {
+            const printWindow = window.open('', '_blank');
+            const totalProjects = erpData.projects.length;
+            const totalSubcontractors = erpData.subcontractors.length;
+            const totalLabours = erpData.labours.length;
+            const totalExpenses = erpData.expenses.reduce((sum, e) => sum + e.amount, 0);
+            const totalBudget = erpData.projects.reduce((sum, p) => sum + p.budget, 0);
+            
+            let html = `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">Complete Company Report</div>
+                        <div class="report-date">Generated on: ${new Date().toLocaleString()}</div>
+                    </div>
+                    
+                    <div class="report-summary">
+                        <div class="summary-item">
+                            <div class="summary-label">Total Projects</div>
+                            <div class="summary-value">${totalProjects}</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Sub Contractors</div>
+                            <div class="summary-value">${totalSubcontractors}</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Company Labours</div>
+                            <div class="summary-value">${totalLabours}</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Budget</div>
+                            <div class="summary-value">${formatINR(totalBudget)}</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Expenses</div>
+                            <div class="summary-value">${formatINR(totalExpenses)}</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Projects</h3>
+                    <table border="1" cellpadding="8" cellspacing="0" style="width:100%; margin-bottom:20px;">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>Project</th><th>Client</th><th>Budget</th><th>Status</th> </tr></thead>
+                        <tbody>
+                            ${erpData.projects.map(p => `<tr><td>${p.name}</td><td>${p.client}</td><td>${formatINR(p.budget)}</td><td>${p.status}</td></tr>`).join('')}
+                        </tbody>
+                     </table>
+                    
+                    <h3>Sub Contractors</h3>
+                    <table border="1" cellpadding="8" cellspacing="0" style="width:100%; margin-bottom:20px;">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>Name</th><th>Service</th><th>Contact</th><th>Phone</th> </tr></thead>
+                        <tbody>
+                            ${erpData.subcontractors.map(sc => `<tr><td>${sc.name}</td><td>${sc.service}</td><td>${sc.contact}</td><td>${sc.phone}</td></tr>`).join('')}
+                        </tbody>
+                     </table>
+                    
+                    <h3>Company Labours</h3>
+                    <table border="1" cellpadding="8" cellspacing="0" style="width:100%;">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>Name</th><th>Role</th><th>Daily Wage</th><th>Phone</th> </tr></thead>
+                        <tbody>
+                            ${erpData.labours.map(l => `<tr><td>${l.name}</td><td>${l.role}</td><td>${formatINR(l.dailyWage)}</td><td>${l.phone}</td></tr>`).join('')}
+                        </tbody>
+                     </table>
+                    <div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">© Zeigel Build Desk Solutions | Here Is Your Office Desk</div>
+                </div>
+            `;
+            
+            printWindow.document.write(html);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function printSubcontractorBill() {
+            const subcontractorId = document.getElementById('billSubcontractor').value;
+            const amount = document.getElementById('billAmount').value;
+            const description = document.getElementById('billDescription').value;
+            
+            if (!subcontractorId || !amount) {
+                showAlert('Please select subcontractor and enter amount first!', 'error');
+                return;
+            }
+            
+            const sc = erpData.subcontractors.find(s => s.id === parseInt(subcontractorId));
+            const printWindow = window.open('', '_blank');
+            
+            const html = `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">SUB CONTRACTOR BILL</div>
+                        <div class="report-date">Date: ${new Date().toLocaleDateString()}</div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>Bill To:</strong></p>
+                        <p>${sc.name}</p>
+                        <p>${sc.address || 'Address not provided'}</p>
+                        <p>GST: ${sc.gst || 'Not available'}</p>
+                    </div>
+                    <table border="1" cellpadding="10" cellspacing="0" style="width:100%">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>Description</th><th>Amount (₹)</th> </tr></thead>
+                        <tbody>
+                            <tr><td>${description || 'Work done as per agreement'}</td><td>${formatINR(parseFloat(amount))}</td></tr>
+                            <tr><td><strong>GST (18%)</strong></td><td>${formatINR(parseFloat(amount) * 0.18)}</td></tr>
+                            <tr style="background:#f7fafc;"><td><strong>TOTAL</strong></td><td><strong>${formatINR(parseFloat(amount) * 1.18)}</strong></td></tr>
+                        </tbody>
+                     </table>
+                    <div style="margin-top: 30px;">
+                        <p><strong>Terms:</strong> Payment due within 15 days</p>
+                        <p><strong>Bank Details:</strong> Account: 1234567890 | IFSC: ABCD1234567</p>
+                        <div style="margin-top: 50px;">
+                            <p>_________________________</p>
+                            <p>Authorized Signatory</p>
+                            <p>Zeigel Build Desk Solutions</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">"Here Is Your Office Desk"</div>
+                </div>
+            `;
+            
+            printWindow.document.write(html);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        function getProjectsPrintHTML() {
+            return `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">Projects Report</div>
+                        <div class="report-date">Generated on: ${new Date().toLocaleString()}</div>
+                    </div>
+                    <table border="1" cellpadding="10" cellspacing="0" style="width:100%">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>ID</th><th>Project Name</th><th>Client</th><th>Budget</th><th>Status</th> </tr></thead>
+                        <tbody>
+                            ${erpData.projects.map(p => `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.client}</td><td>${formatINR(p.budget)}</td><td>${p.status}</td></tr>`).join('')}
+                        </tbody>
+                     </table>
+                    <div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">© Zeigel Build Desk Solutions | Here Is Your Office Desk</div>
+                </div>
+            `;
+        }
+        
+        function getSubcontractorsPrintHTML() {
+            return `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">Sub Contractors Report</div>
+                        <div class="report-date">Generated on: ${new Date().toLocaleString()}</div>
+                    </div>
+                    <table border="1" cellpadding="10" cellspacing="0" style="width:100%">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>Name</th><th>Service</th><th>Contact</th><th>Phone</th><th>GST</th> </tr></thead>
+                        <tbody>
+                            ${erpData.subcontractors.map(sc => `<tr><td>${sc.name}</td><td>${sc.service}</td><td>${sc.contact}</td><td>${sc.phone}</td><td>${sc.gst}</td></tr>`).join('')}
+                        </tbody>
+                     </table>
+                    <div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">© Zeigel Build Desk Solutions | Here Is Your Office Desk</div>
+                </div>
+            `;
+        }
+        
+        function getVendorsPrintHTML() {
+            return `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">Vendors Report</div>
+                        <div class="report-date">Generated on: ${new Date().toLocaleString()}</div>
+                    </div>
+                    <table border="1" cellpadding="10" cellspacing="0" style="width:100%">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>Name</th><th>Material</th><th>Contact</th><th>Phone</th><th>Payment Terms</th> </tr></thead>
+                        <tbody>
+                            ${erpData.vendors.map(v => `<tr><td>${v.name}</td><td>${v.material}</td><td>${v.contact}</td><td>${v.phone}</td><td>${v.paymentTerms}</td></tr>`).join('')}
+                        </tbody>
+                     </table>
+                    <div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">© Zeigel Build Desk Solutions | Here Is Your Office Desk</div>
+                </div>
+            `;
+        }
+        
+        function getLaboursPrintHTML() {
+            return `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">Company Labours Report</div>
+                        <div class="report-date">Generated on: ${new Date().toLocaleString()}</div>
+                    </div>
+                    <table border="1" cellpadding="10" cellspacing="0" style="width:100%">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>Name</th><th>Role</th><th>Daily Wage</th><th>Phone</th><th>Join Date</th> </tr></thead>
+                        <tbody>
+                            ${erpData.labours.map(l => `<tr><td>${l.name}</td><td>${l.role}</td><td>${formatINR(l.dailyWage)}</td><td>${l.phone}</td><td>${l.joinDate}</td></tr>`).join('')}
+                        </tbody>
+                     </table>
+                    <div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">© Zeigel Build Desk Solutions | Here Is Your Office Desk</div>
+                </div>
+            `;
+        }
+        
+        function getExpensesPrintHTML() {
+            return `
+                <div class="report-container">
+                    <div class="report-header">
+                        <div class="report-logo">
+                            <div class="report-logo-icon">Z</div>
+                            <div>
+                                <div class="report-title">Zeigel Build Desk Solutions</div>
+                                <div class="report-subtitle">"Here Is Your Office Desk"</div>
+                            </div>
+                        </div>
+                        <div class="report-title">Expenses Report</div>
+                        <div class="report-date">Generated on: ${new Date().toLocaleString()}</div>
+                    </div>
+                    <table border="1" cellpadding="10" cellspacing="0" style="width:100%">
+                        <thead><tr style="background:#1e3c72; color:white;"><th>Date</th><th>Type</th><th>Amount</th><th>Description</th><th>Paid To</th> </tr></thead>
+                        <tbody>
+                            ${erpData.expenses.map(e => `<tr><td>${e.date}</td><td>${e.type}</td><td>${formatINR(e.amount)}</td><td>${e.description}</td><td>${e.paidTo}</td></tr>`).join('')}
+                        </tbody>
+                     </table>
+                    <div style="margin-top:20px; text-align:center; font-size:12px; color:#666;">© Zeigel Build Desk Solutions | Here Is Your Office Desk</div>
+                </div>
+            `;
+        }
+        
+        // Utility Functions
+        function closeModal() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => modal.remove());
+        }
+        
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            document.querySelector('.container').insertBefore(alertDiv, document.querySelector('.header').nextSibling);
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+        
+        function generateSubcontractorBill(id) {
+            const sc = erpData.subcontractors.find(s => s.id === id);
+            if (sc) {
+                document.getElementById('billSubcontractor').value = id;
+                showBillingTab('subcontractor');
+                document.getElementById('billSubcontractor').scrollIntoView();
+            }
+        }
+        
+        function markAttendance(id) {
+            showSection('attendance');
+            const labour = erpData.labours.find(l => l.id === id);
+            if (labour) {
+                showAlert(`Marking attendance for ${labour.name}`, 'success');
+            }
+        }
+        
+        function calculateLabourSalary(id) {
+            showSection('billing');
+            showBillingTab('labour');
+            showAlert('Select month and click Calculate Payroll', 'success');
+        }
+        
+        function recordVendorPayment(id) {
+            showSection('billing');
+            showBillingTab('vendor');
+            document.getElementById('paymentVendor').value = id;
+        }
+        
+        function editProject(id) {
+            const project = erpData.projects.find(p => p.id === id);
+            if (project) {
+                showAlert('Edit feature - Modify project details in the table directly', 'success');
+            }
+        }
+        
+        // Initialize the application
+        loadData();
+        showSection('projects');
+        
+        // Make functions available globally
+        window.showSection = showSection;
+        window.showAddProjectForm = showAddProjectForm;
+        window.addProject = addProject;
+        window.updateProjectStatus = updateProjectStatus;
+        window.deleteProject = deleteProject;
+        window.editProject = editProject;
+        window.showAddSubcontractorForm = showAddSubcontractorForm;
+        window.addSubcontractor = addSubcontractor;
+        window.updateSubcontractorStatus = updateSubcontractorStatus;
+        window.deleteSubcontractor = deleteSubcontractor;
+        window.generateSubcontractorBill = generateSubcontractorBill;
+        window.showAddVendorForm = showAddVendorForm;
+        window.addVendor = addVendor;
+        window.deleteVendor = deleteVendor;
+        window.recordVendorPayment = recordVendorPayment;
+        window.showAddLabourForm = showAddLabourForm;
+        window.addLabour = addLabour;
+        window.deleteLabour = deleteLabour;
+        window.markAttendance = markAttendance;
+        window.calculateLabourSalary = calculateLabourSalary;
+        window.loadAttendance = loadAttendance;
+        window.saveAttendance = saveAttendance;
+        window.showBillingTab = showBillingTab;
+        window.calculatePayroll = calculatePayroll;
+        window.recordPayment = recordPayment;
+        window.showAddExpenseForm = showAddExpenseForm;
+        window.addExpense = addExpense;
+        window.deleteExpense = deleteExpense;
+        window.printReport = printReport;
+        window.printAttendance = printAttendance;
+        window.printPayroll = printPayroll;
+        window.printFullReport = printFullReport;
+        window.printSubcontractorBill = printSubcontractorBill;
+        window.closeModal = closeModal;
+    </script>
+</body>
+</html>
